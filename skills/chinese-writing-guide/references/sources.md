@@ -1,15 +1,19 @@
 # 来源与取舍
 
-规则由下列公开规范归纳后重写，不是原文摘录。收集日期：界面部分 2026-12-23，软件工程、汇报和报告以及界面补充部分 2026-12-24。2026-12-25 用本规范 1.0.0 逐条检查了几个实际产品的中文，约 1.1 万条，把规则没有写到的情况补充进来。
+规则由下列公开规范归纳后重写，不是原文摘录。收集日期：界面部分 2026-12-23，软件工程、汇报和报告以及界面补充部分 2026-12-24，日常工作部分 2026-12-30。2026-12-25 用本规范 1.0.0 逐条检查了几个实际产品的中文，约 1.1 万条，把规则没有写到的情况补充进来。
 
 ## 没有公开规范、由本规范自定的内容
 
 以下内容没有找到专门的公开规范，或者只有社区经验。规则由相近的内容推出，可以按实际需要调整：
 
-- **界面**：登录失败不透露哪一项有误，撤销时限的写法，命令行中文提示的标点，促销通知的用语。2026-12-25 增加：同时给用户和模型看的文字，结果不确定时的写法，插件和扩展的介绍。
+- **界面**：登录失败不透露哪一项有误，撤销时限的写法，命令行中文提示的标点，促销通知的用语。2026-12-25 增加：同时给用户和模型看的文字，结果不确定时的写法，插件和扩展的介绍。2026-12-30 增加：修改已有文字时怎样判断要不要改，提问和确认的区别。
 - **软件工程**：需求文档和需求类 issue 的结构，变更记录、升级指南、配置说明和测试用例，给 agent 的任务说明和工具说明。设计文档的结构参考了 RFC 模板。
 - **README**：没有查到专门规定中文 README 写法的官方规范。规则依据通用的 README 指南，并参考了 23 个知名项目的中文 README（2026-12-25 调查）。应用、插件和内部项目的侧重，以及翻译腔的改写，由本规范自定。
 - **汇报和报告**：任务回报、评测报告、给客户的一般说明、在对话里交付的总结。周报、月报、进度汇报、请求决定和项目总结只有社区经验；交接参考了 Google SRE 的事件交接要求。
+- **日常办公**：中文的工作邮件、群消息、内部通知、述职、转正总结和称呼，没有查到权威规范。规则参考了 GitLab 的团队手册和个人经验，其余由本规范归纳，只作默认写法。
+- **演示稿和会议**：没有查到中文的公开规范。演示稿参考了微软和 Duarte 的说明，会议参考了 GitLab 的手册。标题写结论的做法有对照研究，本次只读到摘要。
+- **精简和反馈问题**：精简后逐项核对、写明希望对方确认什么，没有查到公开依据。这两项和评测部分的几条，参考了一份私人分享的工作写作规范，只借用方法。
+- **默认和例外、按显示的位置选格式**：场景的划分由本规范归纳。飞书和企业微信的支持范围按官方文档，没有逐个平台实测。
 - **第一人称**：PingCAP 不推荐用“我”，Google 的代码审查示例和社区的周报写法使用“我”。本规范允许在报告、PR 和审查意见里用“我”，说明是谁的判断。
 
 GB/T 8567、9385、9386、38634.3 等软件文档国家标准没有取得正文，本规范没有引用。
@@ -27,6 +31,7 @@ GB/T 8567、9385、9386、38634.3 等软件文档国家标准没有取得正文�
 | 进行中 | 微软用“正在…”；部分产品用“…中” | 句子用“正在…”，短状态标签用“…中” | 按元素区分，不混用 |
 | 报错开头 | 微软用“无法…”；国内产品常用“…失败” | 优先“无法…”，状态词可用“失败” | 说明具体，适用范围广 |
 | 空状态 | “暂无…”“没有…”“还没有…”都有使用 | “暂无…”；已经统一用其他写法的产品，沿用原有写法 | 符合书面语；同一产品内一致更重要 |
+| 大模型的用量单位 | “token”“Token”“词元”都有使用 | 界面和一般的文字写 token，公告和特别正式的文字写“词元” | 按读者和场合区分 |
 | 确认框标题 | 华为用“是否删除…？”；Semi、Arco 用动作加对象 | 动作＋对象＋？ | 更短，能与按钮对应 |
 | 功能开关 | Semi 用“启用、停用”；部分产品用“开启、关闭” | 启用、停用 | 与打开、关闭窗口区分 |
 | 错误码 | Ant 允许在异常页展示；多数规范不展示 | 放进“详细信息”，命令行写在末尾 | 不影响阅读，也便于排查 |
@@ -59,6 +64,16 @@ GB/T 8567、9385、9386、38634.3 等软件文档国家标准没有取得正文�
 | 复盘是否定责 | Google SRE 不指责个人和团队；阿里云包含定级和定责 | 正文不指责个人和团队 | 避免当事人隐瞒信息；定责按组织自己的制度 |
 | 模糊的说法 | 统计局要求少用“可能、大概”；审计指南要求不用“几个、少数、大量” | 有依据的保留，没有依据的改为数字；没有统计过的，写没有统计 | 删去限定词会把推测写成事实 |
 | 周报的版式和长度 | 有的只用段落，有的用列表；从一屏到 1000 字不等 | 一屏以内，因果用句子，并列用列表 | 便于快速阅读 |
+
+## 日常工作：各家冲突时的取舍
+
+| 事项 | 各家写法 | 本规范 | 理由 |
+|---|---|---|---|
+| 表头里的单位 | CY/T 170 写“名称/单位”；英国政府分析部门写在列名后的括号里 | 写在括号里 | 与界面表单标签的写法一致。正式出版物照标准 |
+| 表格标题 | 英国统计部门写结论；CY/T 170 写主题 | 汇报写结论，正式出版物写主题 | 读者和用途不同 |
+| 没有数据的单元格 | CY/T 170 允许留空或写“—”；英国政府分析部门要求说明原因 | 写 `--` 或说明原因，不留空 | 避免被当作零 |
+| 坏消息的顺序 | 写作教材主张先铺垫；多数经验主张结论先行 | 内部直接写结论，对外可以先说明来意 | 内部需要尽快处理，对外还要顾及关系 |
+| 常见问题 | 英国政府数字服务不主张使用问答体；客服和培训中常用 | 默认并入正文 | 读得更快，也不与正文重复 |
 
 ## 来源
 
@@ -161,5 +176,28 @@ GB/T 8567、9385、9386、38634.3 等软件文档国家标准没有取得正文�
 | 湖北省统计局：统计分析报告写作 | http://tjj.hubei.gov.cn/ztzl/wqzl/tjkf/zjtj/201910/t20191025_21171.shtml | 未标明 |
 | 周报写作：zhbehx、shenqixiaofu | https://github.com/zhbehx/weekly-report | MIT |
 | Humanizer-zh、humanizer-zh-cn | https://github.com/op7418/Humanizer-zh | MIT |
+
+日常工作：
+
+| 来源 | 链接 | 许可 |
+|---|---|---|
+| 党政机关公文处理工作条例 | https://www.gov.cn/gongbao/content/2013/content_2344541.htm | 官方文件 |
+| 劳动合同法第四条 | https://www.gov.cn/gongbao/content/2007/content_711013.htm | 官方文件 |
+| 民法典第 472、473、476 条 | https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm | 官方文件 |
+| GitLab 团队手册：沟通、会议 | https://handbook.gitlab.com/handbook/communication/ | 未确认 |
+| Google re:Work：目标和关键结果 | https://rework.withgoogle.com/en/guides/set-goals-with-okrs | 未确认 |
+| KCS：知识库文章结构 | https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide/030/040/010/020 | 未确认 |
+| 英国政府数字服务：为什么不写常见问题 | https://gds.blog.gov.uk/2013/07/25/faqs-why-we-dont-have-them/ | 未确认 |
+| CY/T 170—2019 学术出版规范 表格 | https://publishmedia.cbpt.cnki.net/portal/minio/webs/Editor/2021/0111/dhdz/8e27e533-f3f5-4d19-ae50-d4df4d2878ad.pdf | 版权归标准发布方 |
+| 英国政府分析部门：电子表格、图表和表格 | https://analysisfunction.civilservice.gov.uk/policy-store/releasing-statistics-in-spreadsheets/ | 未确认 |
+| 英国国家统计局：图表文字 | https://service-manual.ons.gov.uk/data-visualisation/guidance/chart-text | 未确认 |
+| PLOS：回复审稿意见的十条规则 | https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005730 | 开放获取 |
+| HEDS 3.0：人工评测记录表 | https://arxiv.org/html/2412.07940v1 | 未确认 |
+| Anthropic：AI agent 的评测 | https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents | 未确认 |
+| Simon Tatham：怎样有效地报告缺陷 | https://www.chiark.greenend.org.uk/~sgtatham/bugs.html | OpenContent |
+| 飞书卡片：富文本组件 | https://open.feishu.cn/document/feishu-cards/card-json-v2-components/content-components/rich-text.md | 未确认 |
+| 企业微信：消息推送配置 | https://developer.work.weixin.qq.com/document/path/99110 | 未确认 |
+| MDN：`text-autospace` | https://developer.mozilla.org/zh-CN/docs/Web/CSS/text-autospace | CC BY-SA 2.5 |
+| 开源 skill：chinese-official-writing、bys-work-report、qu-ai-wei、humanizer | https://github.com/gongyu0918-debug/chinese-official-writing-skill | MIT |
 
 界面部分另外参考了 14 份公开的界面文案规范和 skill 的规则分类。其中包括 zh-dev-writing、tech-prose、yizishi、product-ui-copy（MIT）和 apple-ux-writing（Apache-2.0）。未使用禁止商用或没有许可证的仓库的原文。
